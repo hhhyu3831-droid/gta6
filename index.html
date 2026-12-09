@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Theft Auto VI - Download Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Kanit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', 'Montserrat', sans-serif;
+            background-color: #0d0614;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-image: radial-gradient(circle at 50% 0%, #3a154d 0%, #0d0614 70%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(20, 10, 30, 0.85);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(255, 65, 166, 0.25);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ส่วนแบนเนอร์ */
+        .banner-wrapper {
+            position: relative;
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .banner-wrapper:hover .banner-img {
+            transform: scale(1.03);
+        }
+
+        .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, rgba(20, 10, 30, 1) 10%, rgba(20, 10, 30, 0) 100%);
+        }
+
+        .title-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 35px;
+            z-index: 2;
+        }
+
+        .title-badge span {
+            background: linear-gradient(90deg, #ff41a6, #ff9a44);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .title-badge h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-top: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #ffffff, #ffb3d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 65, 166, 0.5);
+            line-height: 1;
+        }
+
+        /* ส่วนรายละเอียดและการดาวน์โหลด */
+        .content {
+            padding: 25px 35px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .file-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #b39ddb;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+
+        /* ปุ่มดาวน์โหลด */
+        .download-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #ff2a85 0%, #ff7b00 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 18px 45px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 42, 133, 0.5);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 123, 0, 0.6);
+            filter: brightness(1.1);
+        }
+
+        .download-btn:active {
+            transform: translateY(1px);
+        }
+
+        .download-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .status-text {
+            font-size: 0.9rem;
+            color: #00e676;
+            height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .status-text.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .banner-wrapper {
+                height: 280px;
+            }
+            .title-badge {
+                left: 20px;
+            }
+            .title-badge h1 {
+                font-size: 2.2rem;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- แบนเนอร์ GTA VI -->
+        <div class="banner-wrapper">
+            <!-- ตรวจสอบชื่อไฟล์รูปภาพแบนเนอร์ให้ตรงกับไฟล์ในโฟลเดอร์ -->
+            <img src="Screenshot 2026-12-09 200240.png" alt="GTA VI Banner" class="banner-img">
+            <div class="banner-overlay"></div>
+            <div class="title-badge">
+                <span>Vice City Edition</span>
+                <h1>Grand Theft Auto VI</h1>
+            </div>
+        </div>
+
+        <!-- รายละเอียดไฟล์และปุ่มกดโหลด -->
+        <div class="content">
+            <div class="file-info">
+                <div class="info-item">
+                    <span class="info-label">ชื่อไฟล์ (File Name)</span>
+                    <span class="info-value">xbox s.zip</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ขนาดไฟล์ (Size)</span>
+                    <span class="info-value">47.95 MB (50.2 MB)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">เวอร์ชัน (Version)</span>
+                    <span class="info-value">v1.0.2.1 Portable</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">แพลตฟอร์ม (Platform)</span>
+                    <span class="info-value">PC / Recomp</span>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <!-- ลิงก์ดาวน์โหลดไฟล์ที่แนบไป -->
+                <a href="xbox s.zip" download="xbox s.zip" class="download-btn" id="dlBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                    </svg>
+                    ดาวน์โหลดไฟล์ (DOWNLOAD)
+                </a>
+                <div class="status-text" id="statusMsg">กำลังเริ่มต้นการดาวน์โหลดไฟล์ xbox s.zip...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('dlBtn').addEventListener('click', function() {
+            const status = document.getElementById('statusMsg');
+            status.classList.add('show');
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 5000);
+        });
+    </script>
+
+</body>
+</html>
